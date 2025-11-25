@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos - Culturas</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/categoria.css">
+</head>
+<body>
+  <header id="header">
+    <nav class="nav-left">
+      <a href="categoria.html?cat=hombre">hombres</a>
+      <a href="categoria.html?cat=mujer">Mujeres</a>
+      <a href="categoria.html?cat=accesorios">accesorios</a>
+    </nav>
+    <div class="logo" onclick="window.location.href='index.html'">
+      <span>Culturas</span>
+      <svg viewBox="0 0 140 70">
+        <ellipse cx="70" cy="35" rx="65" ry="30" />
+      </svg>
+    </div>
+    <div class="nav-right">
+      <div class="favorites-icon-wrapper" onclick="window.location.href='favoritos.html'">
+        <svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        <span class="favorites-count hidden" id="favorites-count">0</span>
+      </div>
+      <div class="search-icon-wrapper" onclick="openSearchModal()">
+        <svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+      </div>
+      <div class="cart-icon-wrapper" onclick="window.location.href='carrito.html'">
+        <svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="cart-count hidden" id="cart-count">0</span>
+      </div>
+      <div class="profile-icon-wrapper" onclick="navigateToProfile()">
+        <svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <div id="search-modal" class="search-modal hidden">
+    <div class="search-modal-content">
+      <div class="search-modal-header">
+        <input type="text" id="search-input" placeholder="Buscar productos..." autocomplete="off">
+        <button class="search-close-btn" onclick="closeSearchModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <div class="categoria-header">
+      <button class="btn-back" onclick="window.location.href='index.html'">← Volver</button>
+      <h1 class="categoria-title" id="categoria-title">Productos</h1>
+    </div>
+
+    <div class="filtros-container">
+      <button class="filtros-btn" id="filtros-btn">
+        <span>Filtros</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="21" x2="4" y2="14"></line>
+          <line x1="4" y1="10" x2="4" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12" y2="3"></line>
+          <line x1="20" y1="21" x2="20" y2="16"></line>
+          <line x1="20" y1="12" x2="20" y2="3"></line>
+        </svg>
+      </button>
+
+      <div class="filtros-panel hidden" id="filtros-panel">
+        <div class="filtro-group" id="tallas-filtro">
+          <h3>Tallas</h3>
+          <div class="tallas-grid">
+            <label><input type="checkbox" name="talla" value="XS"> XS</label>
+            <label><input type="checkbox" name="talla" value="S"> S</label>
+            <label><input type="checkbox" name="talla" value="M"> M</label>
+            <label><input type="checkbox" name="talla" value="L"> L</label>
+            <label><input type="checkbox" name="talla" value="XL"> XL</label>
+            <label><input type="checkbox" name="talla" value="XXL"> XXL</label>
+          </div>
+        </div>
+
+        <div class="filtro-group">
+          <h3>Ordenar por</h3>
+          <select id="ordenar">
+            <option value="relevancia">Relevancia</option>
+            <option value="precio-asc">Precio: Menor a Mayor</option>
+            <option value="precio-desc">Precio: Mayor a Menor</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary" id="aplicar-filtros">Aplicar</button>
+      </div>
+    </div>
+
+    <div class="productos-count">
+      <span id="productos-count">0 productos</span>
+    </div>
+
+    <div class="productos-grid" id="productos-grid"></div>
+
+    <div class="no-productos hidden" id="no-productos">
+      <p>No se encontraron productos en esta categoría.</p>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart-manager.js"></script>
+  <script src="js/categoria.js"></script>
+</body>
+</html>
